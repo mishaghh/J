@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fluentigo — Онлайн уроки мов з викладачем</title>
+  <meta name="description" content="Вивчай англійську, німецьку, іспанську або французьку онлайн з викладачем. Підбір за 30 секунд." />
+  <meta name="theme-color" content="#2F6BFF" />
+  <style>/* Fluentigo Redesign — clean blue UI */
+:root{
+  --bg:#F6F8FF;
+  --card:#FFFFFF;
+  --text:#0B1220;
+  --muted:#5B667A;
+  --line:#E3E8F6;
+  --blue:#2F6BFF;
+  --blue2:#2256E8;
+  --soft:#EAF0FF;
+  --shadow: 0 18px 50px rgba(8, 23, 64, .12);
+  --radius: 18px;
+  --radius2: 26px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background: radial-gradient(1200px 500px at 20% 0%, rgba(47,107,255,.18), transparent 60%),
+              radial-gradient(1000px 450px at 90% 20%, rgba(47,107,255,.12), transparent 60%),
+              var(--bg);
+}
+
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button, input, textarea{ font: inherit; }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.skip{ position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden; }
+.skip:focus{ left:16px; top:16px; width:auto; height:auto; padding:10px 12px; background:var(--card); border:1px solid var(--line); border-radius:10px; z-index:9999; }
+
+.container{ width:min(1120px, calc(100% - 32px)); margin:0 auto; }
+
+/* Header */
+.header{
+  position:sticky; top:0; z-index:50;
+  background: rgba(246, 248, 255, .75);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(227,232,246,.75);
+}
+.header__inner{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:16px; }
+.brand{ display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px; }
+.brand span{ font-size:18px; }
+.nav{ position:relative; }
+.nav__toggle{
+  display:none;
+  width:44px; height:44px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--card);
+  cursor:pointer;
+}
+.nav__toggle svg{ width:22px; height:22px; stroke:var(--text); stroke-width:2; fill:none; stroke-linecap:round; }
+.nav__menu{ display:flex; align-items:center; gap:14px; }
+.nav__menu a{ padding:10px 10px; border-radius:12px; color:var(--muted); font-weight:600; }
+.nav__menu a:hover{ background:rgba(234,240,255,.9); color:var(--text); }
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:10px;
+  border-radius:16px;
+  padding:12px 14px;
+  border:1px solid transparent;
+  cursor:pointer;
+  font-weight:700;
+  transition: transform .08s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  user-select:none;
+  white-space:nowrap;
+}
+.btn svg{ width:18px; height:18px; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.btn:active{ transform: translateY(1px); }
+.btn--primary{
+  background: linear-gradient(180deg, var(--blue) 0%, var(--blue2) 100%);
+  color:#fff;
+  box-shadow: 0 14px 34px rgba(47,107,255,.24);
+}
+.btn--primary:hover{ box-shadow: 0 18px 44px rgba(47,107,255,.30); }
+.btn--ghost{
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text);
+}
+.btn--ghost:hover{ background: rgba(234,240,255,.9); }
+.btn--soft{
+  background: rgba(234,240,255,.95);
+  border-color: rgba(227,232,246,.9);
+  color: var(--text);
+}
+.btn--soft:hover{ background: rgba(234,240,255,1); }
+.btn--lg{ padding:14px 16px; border-radius:18px; }
+
+.muted{ color:var(--muted); font-weight:600; }
+.tiny{ font-size:12px; }
+
+/* Hero */
+.hero{ position:relative; padding:36px 0 26px; }
+.hero__grid{
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:26px;
+  align-items:stretch;
+}
+.hero__copy h1{
+  font-size: clamp(30px, 3.4vw, 54px);
+  line-height:1.04;
+  margin: 16px 0 12px;
+  letter-spacing:-.8px;
+}
+.grad{
+  background: linear-gradient(90deg, #0B1220, #2F6BFF);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.lead{
+  font-size: 16px;
+  line-height:1.6;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.chips{ display:flex; flex-wrap:wrap; gap:10px; padding-top:4px; }
+.chip{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 12px;
+  border-radius:999px;
+  background: rgba(234,240,255,.8);
+  border: 1px solid rgba(227,232,246,.9);
+  color: var(--text);
+  font-weight:700;
+  cursor:pointer;
+}
+.chip span{ font-size:16px; }
+.chip[aria-pressed="true"]{
+  background: rgba(47,107,255,.12);
+  border-color: rgba(47,107,255,.35);
+}
+
+.trust{ display:flex; gap:14px; flex-wrap:wrap; margin: 10px 0 18px; }
+.trust__item{
+  display:flex; align-items:center; gap:8px;
+  padding:10px 12px;
+  border-radius:14px;
+  background: rgba(255,255,255,.75);
+  border: 1px solid rgba(227,232,246,.9);
+}
+.star{ color:#FFC857; font-weight:900; }
+.cta{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 12px; }
+.note{
+  display:flex; gap:10px; align-items:flex-start;
+  padding:12px 14px;
+  border-radius:16px;
+  background: rgba(255,255,255,.8);
+  border:1px solid rgba(227,232,246,.95);
+}
+.note svg{ width:20px; height:20px; fill:none; stroke:var(--muted); stroke-width:2; margin-top:2px; }
+
+.hero__card{
+  background: rgba(255,255,255,.9);
+  border: 1px solid rgba(227,232,246,.95);
+  border-radius: var(--radius2);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+.media{ position:relative; border-radius: 20px; overflow:hidden; border:1px solid rgba(227,232,246,.95); }
+.media img{ width:100%; height: 280px; object-fit: cover; }
+.badge{
+  position:absolute;
+  display:flex; flex-direction:column; gap:2px;
+  padding:10px 12px;
+  background: rgba(255,255,255,.92);
+  border:1px solid rgba(227,232,246,.95);
+  border-radius:16px;
+  box-shadow: 0 12px 30px rgba(8,23,64,.12);
+}
+.badge--rating{ left:12px; top:12px; }
+.badge--free{ right:12px; bottom:12px; text-align:right; }
+.card__row{ display:flex; gap:10px; flex-wrap:wrap; padding:12px 2px 10px; }
+.pill{
+  padding:8px 10px;
+  border-radius:999px;
+  background: rgba(234,240,255,.9);
+  border:1px solid rgba(227,232,246,.95);
+  font-weight:700;
+  color: var(--text);
+  font-size: 13px;
+}
+.mini{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px;
+  padding:12px 12px;
+  border-radius:18px;
+  border:1px solid rgba(227,232,246,.95);
+  background: rgba(255,255,255,.85);
+}
+.mini__left{ display:flex; flex-direction:column; gap:2px; }
+.hero__glow{
+  position:absolute; inset:auto 0 -60px 0;
+  height:120px;
+  background: radial-gradient(60% 140% at 50% 0%, rgba(47,107,255,.22), transparent 70%);
+  pointer-events:none;
+}
+
+/* Sections */
+.section{ padding: 56px 0; }
+.section--alt{ background: rgba(255,255,255,.55); border-top:1px solid rgba(227,232,246,.8); border-bottom:1px solid rgba(227,232,246,.8); }
+.section__head{ display:flex; flex-direction:column; gap:8px; margin-bottom: 18px; }
+.section__head h2{ margin:0; font-size: 30px; letter-spacing:-.5px; }
+.sub{ margin:0; color: var(--muted); font-weight:600; line-height:1.6; }
+
+.steps{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:14px;
+}
+.step{
+  background: rgba(255,255,255,.85);
+  border:1px solid rgba(227,232,246,.95);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.step__icon{
+  width:40px; height:40px; border-radius:14px;
+  display:grid; place-items:center;
+  background: rgba(47,107,255,.12);
+  border:1px solid rgba(47,107,255,.25);
+  font-weight:900;
+  margin-bottom: 10px;
+}
+.step h3{ margin:0 0 6px; }
+.step p{ margin:0; color:var(--muted); font-weight:600; line-height:1.6; }
+
+.cards{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:14px;
+}
+.card{
+  background: rgba(255,255,255,.9);
+  border:1px solid rgba(227,232,246,.95);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.card h3{ margin:0 0 8px; }
+.card p{ margin:0 0 10px; color:var(--muted); font-weight:600; }
+.list{ margin:0; padding:0 0 0 18px; color:var(--muted); font-weight:600; line-height:1.8; }
+.center{ display:flex; justify-content:center; margin-top: 18px; }
+
+/* Teachers */
+.teachers{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:14px;
+}
+.tcard{
+  background: rgba(255,255,255,.92);
+  border:1px solid rgba(227,232,246,.95);
+  border-radius: var(--radius);
+  overflow:hidden;
+}
+.tcard img{ height:170px; width:100%; object-fit: cover; }
+.tcard__body{ padding: 14px; }
+.tcard__top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.tcard h3{ margin:0; }
+.tag{
+  font-size:12px;
+  padding:6px 10px;
+  border-radius:999px;
+  background: rgba(234,240,255,.95);
+  border:1px solid rgba(227,232,246,.95);
+  font-weight:800;
+}
+.tcard__meta{ display:flex; gap:10px; flex-wrap:wrap; color:var(--muted); font-weight:700; margin-top: 10px; font-size: 12px; }
+
+/* Reviews */
+.reviews{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:14px;
+}
+.review{
+  margin:0;
+  background: rgba(255,255,255,.92);
+  border:1px solid rgba(227,232,246,.95);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.review blockquote{
+  margin:0 0 12px;
+  font-weight:650;
+  line-height:1.7;
+}
+.review__name{ font-weight:900; }
+
+/* Pricing */
+.pricing{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:14px;
+  align-items:stretch;
+}
+.price{
+  position:relative;
+  background: rgba(255,255,255,.92);
+  border:1px solid rgba(227,232,246,.95);
+  border-radius: var(--radius);
+  padding: 18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.price__top h3{ margin:0; }
+.price__top p{ margin:6px 0 0; }
+.price__value{
+  display:flex; align-items:flex-end; gap:6px;
+}
+.price__num{ color:var(--muted); font-weight:800; }
+.price strong{ font-size: 40px; letter-spacing:-1px; }
+.price--featured{
+  border-color: rgba(47,107,255,.35);
+  box-shadow: 0 18px 50px rgba(47,107,255,.16);
+}
+.ribbon{
+  position:absolute; top:14px; right:14px;
+  padding:8px 10px;
+  border-radius:999px;
+  background: rgba(47,107,255,.12);
+  border:1px solid rgba(47,107,255,.25);
+  font-weight:900;
+  font-size:12px;
+}
+
+/* CTA box */
+.ctaBox{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px;
+  padding: 22px;
+  border-radius: var(--radius2);
+  background: linear-gradient(180deg, rgba(47,107,255,.14), rgba(255,255,255,.70));
+  border:1px solid rgba(47,107,255,.22);
+}
+.ctaBox__actions{ display:flex; gap:12px; flex-wrap:wrap; justify-content:flex-end; }
+
+/* FAQ */
+.faq{ display:grid; gap:10px; }
+details{
+  background: rgba(255,255,255,.92);
+  border:1px solid rgba(227,232,246,.95);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+summary{
+  cursor:pointer;
+  font-weight:850;
+}
+details p{
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-weight:600;
+  line-height:1.6;
+}
+
+/* Footer */
+.footer{
+  padding: 34px 0 100px;
+  border-top:1px solid rgba(227,232,246,.8);
+  background: rgba(246,248,255,.85);
+}
+.footer__grid{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr .8fr;
+  gap:16px;
+  align-items:start;
+}
+.brand--footer span{ font-size:16px; }
+.social{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 10px; }
+.social a{ color:var(--muted); font-weight:800; padding:8px 10px; border-radius:12px; border:1px solid rgba(227,232,246,.95); background: rgba(255,255,255,.75); }
+.footer__links{ display:grid; gap:8px; }
+.footer__links a{ color:var(--muted); font-weight:800; padding:8px 10px; border-radius:12px; }
+.footer__links a:hover{ background: rgba(234,240,255,.9); color: var(--text); }
+.footer__cta{ display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+
+/* Sticky CTA */
+.stickyCta{
+  position:fixed; left:0; right:0; bottom:0;
+  padding: 12px 16px;
+  background: rgba(246,248,255,.78);
+  backdrop-filter: blur(12px);
+  border-top:1px solid rgba(227,232,246,.85);
+  z-index:60;
+  display:none;
+}
+.stickyCta .btn{ width:100%; }
+
+/* Modal */
+.modal{ position:fixed; inset:0; display:none; z-index:100; }
+.modal[aria-hidden="false"]{ display:block; }
+.modal__backdrop{ position:absolute; inset:0; background: rgba(11,18,32,.55); }
+.modal__panel{
+  position:relative;
+  width:min(560px, calc(100% - 22px));
+  margin: 56px auto;
+  background: var(--card);
+  border:1px solid rgba(227,232,246,.95);
+  border-radius: var(--radius2);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+.modal__head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 14px 16px;
+  border-bottom:1px solid rgba(227,232,246,.95);
+}
+.iconBtn{
+  width:42px; height:42px;
+  border-radius:14px;
+  border:1px solid rgba(227,232,246,.95);
+  background: rgba(246,248,255,.9);
+  cursor:pointer;
+}
+.iconBtn svg{ width:20px; height:20px; stroke:var(--text); stroke-width:2; fill:none; stroke-linecap:round; }
+
+.quiz{ padding: 14px 16px 16px; }
+.progress{ height:8px; border-radius:999px; background: rgba(227,232,246,.95); overflow:hidden; margin-bottom: 14px; }
+.progress__bar{ height:100%; width:25%; background: linear-gradient(180deg, var(--blue), var(--blue2)); border-radius:999px; transition: width .25s ease; }
+.q h3{ margin: 0 0 10px; letter-spacing:-.2px; }
+.opt{ display:grid; gap:10px; margin-bottom: 10px; }
+.opt label{
+  display:flex; align-items:center; gap:10px;
+  padding: 12px 12px;
+  border-radius: 16px;
+  border:1px solid rgba(227,232,246,.95);
+  background: rgba(246,248,255,.55);
+  cursor:pointer;
+  font-weight:800;
+}
+.opt input{ accent-color: var(--blue); }
+.grid2{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+.field{ display:grid; gap:6px; margin-bottom: 10px; }
+.field span{ font-weight:800; color: var(--muted); font-size: 13px; }
+.field input, .field textarea{
+  border:1px solid rgba(227,232,246,.95);
+  border-radius: 16px;
+  padding: 12px 12px;
+  background: rgba(246,248,255,.45);
+  outline:none;
+}
+.field input:focus, .field textarea:focus{ border-color: rgba(47,107,255,.45); box-shadow: 0 0 0 4px rgba(47,107,255,.12); }
+.consent{ display:flex; gap:10px; align-items:flex-start; margin: 8px 0 6px; color:var(--muted); font-weight:700; }
+.consent input{ margin-top:3px; accent-color: var(--blue); }
+.quiz__actions{ display:flex; gap:10px; justify-content:space-between; margin-top: 10px; }
+.quiz__actions .btn{ flex:1; }
+.quiz__success{
+  border-top:1px solid rgba(227,232,246,.95);
+  padding-top: 14px;
+  margin-top: 14px;
+  display:grid;
+  gap:10px;
+}
+.successIcon{
+  width:52px; height:52px; border-radius:18px;
+  display:grid; place-items:center;
+  background: rgba(47,107,255,.12);
+  border:1px solid rgba(47,107,255,.25);
+  color: var(--blue2);
+  font-weight:1000;
+  font-size: 22px;
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .hero__grid{ grid-template-columns: 1fr; }
+  .media img{ height: 260px; }
+  .teachers{ grid-template-columns: repeat(2, 1fr); }
+  .steps, .cards, .pricing, .reviews{ grid-template-columns: 1fr; }
+  .footer__grid{ grid-template-columns: 1fr; }
+  .ctaBox{ flex-direction:column; align-items:flex-start; }
+}
+
+@media (max-width: 760px){
+  .nav__toggle{ display:inline-flex; align-items:center; justify-content:center; }
+  .nav__menu{
+    display:none;
+    position:absolute; right:0; top:52px;
+    width:min(320px, calc(100vw - 32px));
+    flex-direction:column; align-items:stretch;
+    background: rgba(255,255,255,.92);
+    border:1px solid rgba(227,232,246,.95);
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: var(--shadow);
+  }
+  .nav__menu.is-open{ display:flex; }
+  .nav__menu a{ padding:12px 12px; }
+  .stickyCta{ display:block; }
+  .grid2{ grid-template-columns: 1fr; }
+  .modal__panel{ margin: 14px auto; }
+}
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#" aria-label="Fluentigo">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDY0IDY0IiBmaWxsPSJub25lIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIxMiIgeTE9IjEwIiB4Mj0iNTIiIHkyPSI1NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iIzJGNkJGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIyNTZFOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI1NiIgaGVpZ2h0PSI1NiIgcng9IjE2IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTI0IDIyaDE5YTUgNSAwIDAgMSAwIDEwSDI4djEwaC00VjIyWm00IDR2NmgxNWEzIDMgMCAwIDAgMC02SDI4WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+" alt="Fluentigo" width="32" height="32">
+        <span>Fluentigo</span>
+      </a>
+      <nav class="nav" aria-label="Навігація">
+        <button class="nav__toggle" aria-expanded="false" aria-controls="navMenu" type="button">
+          <span class="sr">Меню</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="nav__menu" id="navMenu">
+          <a href="#formats">Формати</a>
+          <a href="#teachers">Викладачі</a>
+          <a href="#reviews">Відгуки</a>
+          <a href="#pricing">Ціни</a>
+          <a href="#faq">FAQ</a>
+          <a class="btn btn--ghost" href="#lead" data-open-quiz>Підібрати викладача</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="chips" role="list" aria-label="Мови">
+            <button class="chip" type="button" data-lang="English" aria-pressed="false"><span>🇬🇧</span> Англійська</button>
+            <button class="chip" type="button" data-lang="Deutsch" aria-pressed="false"><span>🇩🇪</span> Німецька</button>
+            <button class="chip" type="button" data-lang="Español" aria-pressed="false"><span>🇪🇸</span> Іспанська</button>
+            <button class="chip" type="button" data-lang="Français" aria-pressed="false"><span>🇫🇷</span> Французька</button>
+          </div>
+
+          <h1>Вивчай мови онлайн<br><span class="grad">з викладачем, який підходить саме тобі</span></h1>
+          <p class="lead">Індивідуальні заняття · Міні‑групи · Розмовний клуб.<br>Підберемо викладача під твою ціль і рівень.</p>
+
+          <div class="trust">
+            <div class="trust__item"><span class="star">★</span><strong>4.9 / 5</strong><span>від студентів</span></div>
+            <div class="trust__item"><strong>500+</strong><span>учнів</span></div>
+            <div class="trust__item"><strong>10 000+</strong><span>уроків</span></div>
+          </div>
+
+          <div class="cta">
+            <button class="btn btn--primary btn--lg" type="button" data-open-quiz>
+              Пройти підбір викладача <span class="muted">(30 сек)</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-6-6 6 6-6 6"/></svg>
+            </button>
+            <a class="btn btn--soft btn--lg" href="#pricing">Подивитись ціни</a>
+          </div>
+
+          <div class="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2Zm1 14h-2v-2h2v2Zm0-4h-2V6h2v6Z"/></svg>
+            Перший урок — <strong>пробний</strong>. Після підбору ми запропонуємо 2–3 викладачів.
+          </div>
+        </div>
+
+        <div class="hero__card" aria-label="Приклад уроку">
+          <div class="media">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE0MDAgOTAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGNkY4RkYiLz4KICAgICAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0VBRjBGRiIvPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDwvZGVmcz4KICAgICAgPHJlY3Qgd2lkdGg9IjE0MDAiIGhlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgICAgIDxyZWN0IHg9IjcwIiB5PSI3MCIgd2lkdGg9IjEyNjAiIGhlaWdodD0iNzYwIiByeD0iNDgiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0UzRThGNiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjEwOTAiIGN5PSIyOTAiIHI9IjE5MCIgZmlsbD0iI0VBRjBGRiIgc3Ryb2tlPSIjRTNFOEY2IiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHJlY3QgeD0iMTMwIiB5PSI1NDAiIHdpZHRoPSIxMTQwIiBoZWlnaHQ9IjIyMCIgcng9IjQwIiBmaWxsPSIjRUFGMEZGIiBzdHJva2U9IiNFM0U4RjYiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgICA8dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsIiBmb250LXNpemU9IjY0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMEIxMjIwIj7QntC90LvQsNC50L0g0YPRgNC+0Lo8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjE1MCIgeT0iMjYwIiBmb250LWZhbWlseT0iSW50ZXIsQXJpYWwiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM1QjY2N0EiPtCX0LDQvNGW0L3RltGC0Ywg0L3QsCDRgNC10LDQu9GM0L3QtSDRhNC+0YLQvjwvdGV4dD4KICAgICAgPHJlY3QgeD0iMTUwIiB5PSIzMjAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTQwIiByeD0iMjgiIGZpbGw9IiMyRjZCRkYiLz4KICAgICAgPGNpcmNsZSBjeD0iMjYwIiBjeT0iMzkwIiByPSI0NCIgZmlsbD0iI0ZGRkZGRiIvPgogICAgPC9zdmc+" alt="Онлайн урок з викладачем" loading="lazy">
+            <div class="badge badge--rating"><span class="star">★</span><strong>4.9</strong><span class="muted">рейтинг</span></div>
+            <div class="badge badge--free"><strong>Пробний</strong> урок<span class="muted">безкоштовний</span></div>
+          </div>
+          <div class="card__row">
+            <div class="pill">⏱ 50 хв</div><div class="pill">📍 Онлайн</div><div class="pill">📈 Рівні A1–C1</div>
+          </div>
+          <div class="mini">
+            <div class="mini__left"><strong>Підбір за 30 сек</strong><span class="muted">без довгих дзвінків</span></div>
+            <button class="btn btn--primary" type="button" data-open-quiz>Почати</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero__glow" aria-hidden="true"></div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section__head"><h2>Як це працює</h2><p class="sub">Простий шлях від “хочу” до регулярних уроків.</p></div>
+        <div class="steps">
+          <div class="step"><div class="step__icon">1</div><h3>Короткий підбір</h3><p>Мова, рівень, мета, графік — без зайвих питань.</p></div>
+          <div class="step"><div class="step__icon">2</div><h3>2–3 варіанти викладача</h3><p>Підбираємо під твій стиль: строго / дружньо / з домашкою.</p></div>
+          <div class="step"><div class="step__icon">3</div><h3>Пробний урок</h3><p>Зрозумієш формат і далі обираєш пакет.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="formats">
+      <div class="container">
+        <div class="section__head"><h2>Формати навчання</h2><p class="sub">Вибирай під ціль: робота, навчання, переїзд або просто розмовна практика.</p></div>
+        <div class="cards">
+          <article class="card"><h3>Індивідуальні заняття</h3><p>Максимум уваги + програма під тебе.</p><ul class="list"><li>план на 4 тижні</li><li>домашка за бажанням</li><li>підготовка до співбесід / іспитів</li></ul></article>
+          <article class="card"><h3>Міні‑групи</h3><p>2–4 людини, більше практики за меншу ціну.</p><ul class="list"><li>рівні A1–B2</li><li>структура + speaking</li><li>фіксований графік</li></ul></article>
+          <article class="card"><h3>Розмовний клуб</h3><p>Тренуй впевненість та швидкість мовлення.</p><ul class="list"><li>теми під реальне життя</li><li>фідбек від модератора</li><li>нові знайомства</li></ul></article>
+        </div>
+        <div class="center"><button class="btn btn--primary" type="button" data-open-quiz>Підібрати викладача</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="teachers">
+      <div class="container">
+        <div class="section__head"><h2>Викладачі</h2><p class="sub">Досвід, підтримка і зрозумілі пояснення. Підберемо “вайб” під тебе.</p></div>
+        <div class="teachers">
+          <article class="tcard"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE0MDAgOTAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGNkY4RkYiLz4KICAgICAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0VBRjBGRiIvPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDwvZGVmcz4KICAgICAgPHJlY3Qgd2lkdGg9IjE0MDAiIGhlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgICAgIDxyZWN0IHg9IjcwIiB5PSI3MCIgd2lkdGg9IjEyNjAiIGhlaWdodD0iNzYwIiByeD0iNDgiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0UzRThGNiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjEwOTAiIGN5PSIyOTAiIHI9IjE5MCIgZmlsbD0iI0VBRjBGRiIgc3Ryb2tlPSIjRTNFOEY2IiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHJlY3QgeD0iMTMwIiB5PSI1NDAiIHdpZHRoPSIxMTQwIiBoZWlnaHQ9IjIyMCIgcng9IjQwIiBmaWxsPSIjRUFGMEZGIiBzdHJva2U9IiNFM0U4RjYiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgICA8dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsIiBmb250LXNpemU9IjY0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMEIxMjIwIj7QktC40LrQu9Cw0LTQsNGHOiDQkNC90L3QsDwvdGV4dD4KICAgICAgPHRleHQgeD0iMTUwIiB5PSIyNjAiIGZvbnQtZmFtaWx5PSJJbnRlcixBcmlhbCIgZm9udC1zaXplPSI0MCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVCNjY3QSI+0JfQsNC80ZbQvdGW0YLRjCDQvdCwINGA0LXQsNC70YzQvdC1INGE0L7RgtC+PC90ZXh0PgogICAgICA8cmVjdCB4PSIxNTAiIHk9IjMyMCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIxNDAiIHJ4PSIyOCIgZmlsbD0iIzJGNkJGRiIvPgogICAgICA8Y2lyY2xlIGN4PSIyNjAiIGN5PSIzOTAiIHI9IjQ0IiBmaWxsPSIjRkZGRkZGIi8+CiAgICA8L3N2Zz4=" alt="Викладачка Анна"><div class="tcard__body"><div class="tcard__top"><h3>Анна</h3><span class="tag">🇩🇪 Німецька</span></div><p class="muted">Переїзд · інтеграція · Telc</p><div class="tcard__meta"><span>★ 4.9</span><span>5+ років</span><span>A1–C1</span></div></div></article>
+          <article class="tcard"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE0MDAgOTAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGNkY4RkYiLz4KICAgICAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0VBRjBGRiIvPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDwvZGVmcz4KICAgICAgPHJlY3Qgd2lkdGg9IjE0MDAiIGhlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgICAgIDxyZWN0IHg9IjcwIiB5PSI3MCIgd2lkdGg9IjEyNjAiIGhlaWdodD0iNzYwIiByeD0iNDgiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0UzRThGNiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjEwOTAiIGN5PSIyOTAiIHI9IjE5MCIgZmlsbD0iI0VBRjBGRiIgc3Ryb2tlPSIjRTNFOEY2IiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHJlY3QgeD0iMTMwIiB5PSI1NDAiIHdpZHRoPSIxMTQwIiBoZWlnaHQ9IjIyMCIgcng9IjQwIiBmaWxsPSIjRUFGMEZGIiBzdHJva2U9IiNFM0U4RjYiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgICA8dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsIiBmb250LXNpemU9IjY0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMEIxMjIwIj7QktC40LrQu9Cw0LTQsNGHOiDQnNCw0YDQutC+PC90ZXh0PgogICAgICA8dGV4dCB4PSIxNTAiIHk9IjI2MCIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUI2NjdBIj7Ql9Cw0LzRltC90ZbRgtGMINC90LAg0YDQtdCw0LvRjNC90LUg0YTQvtGC0L48L3RleHQ+CiAgICAgIDxyZWN0IHg9IjE1MCIgeT0iMzIwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjE0MCIgcng9IjI4IiBmaWxsPSIjMkY2QkZGIi8+CiAgICAgIDxjaXJjbGUgY3g9IjI2MCIgY3k9IjM5MCIgcj0iNDQiIGZpbGw9IiNGRkZGRkYiLz4KICAgIDwvc3ZnPg==" alt="Викладач Марко"><div class="tcard__body"><div class="tcard__top"><h3>Марко</h3><span class="tag">🇬🇧 Англійська</span></div><p class="muted">Speaking · IT · співбесіди</p><div class="tcard__meta"><span>★ 4.8</span><span>6+ років</span><span>A2–C1</span></div></div></article>
+          <article class="tcard"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE0MDAgOTAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGNkY4RkYiLz4KICAgICAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0VBRjBGRiIvPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDwvZGVmcz4KICAgICAgPHJlY3Qgd2lkdGg9IjE0MDAiIGhlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgICAgIDxyZWN0IHg9IjcwIiB5PSI3MCIgd2lkdGg9IjEyNjAiIGhlaWdodD0iNzYwIiByeD0iNDgiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0UzRThGNiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjEwOTAiIGN5PSIyOTAiIHI9IjE5MCIgZmlsbD0iI0VBRjBGRiIgc3Ryb2tlPSIjRTNFOEY2IiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHJlY3QgeD0iMTMwIiB5PSI1NDAiIHdpZHRoPSIxMTQwIiBoZWlnaHQ9IjIyMCIgcng9IjQwIiBmaWxsPSIjRUFGMEZGIiBzdHJva2U9IiNFM0U4RjYiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgICA8dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsIiBmb250LXNpemU9IjY0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMEIxMjIwIj7QktC40LrQu9Cw0LTQsNGHOiDQodC+0YTRltGPPC90ZXh0PgogICAgICA8dGV4dCB4PSIxNTAiIHk9IjI2MCIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNUI2NjdBIj7Ql9Cw0LzRltC90ZbRgtGMINC90LAg0YDQtdCw0LvRjNC90LUg0YTQvtGC0L48L3RleHQ+CiAgICAgIDxyZWN0IHg9IjE1MCIgeT0iMzIwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjE0MCIgcng9IjI4IiBmaWxsPSIjMkY2QkZGIi8+CiAgICAgIDxjaXJjbGUgY3g9IjI2MCIgY3k9IjM5MCIgcj0iNDQiIGZpbGw9IiNGRkZGRkYiLz4KICAgIDwvc3ZnPg==" alt="Викладачка Софія"><div class="tcard__body"><div class="tcard__top"><h3>Софія</h3><span class="tag">🇪🇸 Іспанська</span></div><p class="muted">Подорожі · розмовна практика</p><div class="tcard__meta"><span>★ 4.9</span><span>4+ роки</span><span>A1–B2</span></div></div></article>
+          <article class="tcard"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE0MDAgOTAwIj4KICAgICAgPGRlZnM+CiAgICAgICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGNkY4RkYiLz4KICAgICAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0VBRjBGRiIvPgogICAgICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICAgIDwvZGVmcz4KICAgICAgPHJlY3Qgd2lkdGg9IjE0MDAiIGhlaWdodD0iOTAwIiBmaWxsPSJ1cmwoI2cpIi8+CiAgICAgIDxyZWN0IHg9IjcwIiB5PSI3MCIgd2lkdGg9IjEyNjAiIGhlaWdodD0iNzYwIiByeD0iNDgiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0UzRThGNiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjEwOTAiIGN5PSIyOTAiIHI9IjE5MCIgZmlsbD0iI0VBRjBGRiIgc3Ryb2tlPSIjRTNFOEY2IiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHJlY3QgeD0iMTMwIiB5PSI1NDAiIHdpZHRoPSIxMTQwIiBoZWlnaHQ9IjIyMCIgcng9IjQwIiBmaWxsPSIjRUFGMEZGIiBzdHJva2U9IiNFM0U4RjYiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgICA8dGV4dCB4PSIxNTAiIHk9IjIwMCIgZm9udC1mYW1pbHk9IkludGVyLEFyaWFsIiBmb250LXNpemU9IjY0IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMEIxMjIwIj7QktC40LrQu9Cw0LTQsNGHOiDQn8q80ZTRgDwvdGV4dD4KICAgICAgPHRleHQgeD0iMTUwIiB5PSIyNjAiIGZvbnQtZmFtaWx5PSJJbnRlcixBcmlhbCIgZm9udC1zaXplPSI0MCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzVCNjY3QSI+0JfQsNC80ZbQvdGW0YLRjCDQvdCwINGA0LXQsNC70YzQvdC1INGE0L7RgtC+PC90ZXh0PgogICAgICA8cmVjdCB4PSIxNTAiIHk9IjMyMCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIxNDAiIHJ4PSIyOCIgZmlsbD0iIzJGNkJGRiIvPgogICAgICA8Y2lyY2xlIGN4PSIyNjAiIGN5PSIzOTAiIHI9IjQ0IiBmaWxsPSIjRkZGRkZGIi8+CiAgICA8L3N2Zz4=" alt="Викладач П'єр"><div class="tcard__body"><div class="tcard__top"><h3>Пʼєр</h3><span class="tag">🇫🇷 Французька</span></div><p class="muted">Граматика · вимова · DELF</p><div class="tcard__meta"><span>★ 4.8</span><span>7+ років</span><span>A1–C1</span></div></div></article>
+        </div>
+        <div class="center"><button class="btn btn--primary" type="button" data-open-quiz>Хочу свого викладача</button></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="reviews">
+      <div class="container">
+        <div class="section__head"><h2>Відгуки студентів</h2><p class="sub">Коротко і по‑ділу: що змінилось після уроків.</p></div>
+        <div class="reviews">
+          <figure class="review"><blockquote>За 2 місяці зняв мовний барʼєр. На роботі почав говорити англійською без стресу.</blockquote><figcaption><span class="review__name">Олег</span> <span class="muted">🇬🇧 Англійська · Speaking</span></figcaption></figure>
+          <figure class="review"><blockquote>Німецька стала “логічною”. Дуже допомогли структурувати граматику і лексику для Telc.</blockquote><figcaption><span class="review__name">Ірина</span> <span class="muted">🇩🇪 Німецька · Telc</span></figcaption></figure>
+          <figure class="review"><blockquote>Класний розмовний клуб — багато практики і нормальний фідбек, а не просто “поговорили”.</blockquote><figcaption><span class="review__name">Денис</span> <span class="muted">🇪🇸 Іспанська · Club</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section__head"><h2>Ціни</h2><p class="sub">Прозоро. Без прихованих платежів.</p></div>
+        <div class="pricing">
+          <article class="price"><div class="price__top"><h3>Старт</h3><p class="muted">Для розгону і звички</p></div><div class="price__value"><span class="price__num">від €</span><strong>12</strong><span class="price__num">/урок</span></div><ul class="list"><li>план на 2 тижні</li><li>чат з викладачем</li><li>матеріали включено</li></ul><button class="btn btn--primary" type="button" data-open-quiz>Підібрати</button></article>
+          <article class="price price--featured"><div class="ribbon">Найчастіше</div><div class="price__top"><h3>Прогрес</h3><p class="muted">Стабільний результат</p></div><div class="price__value"><span class="price__num">від €</span><strong>10</strong><span class="price__num">/урок</span></div><ul class="list"><li>план на 4 тижні</li><li>домашка + перевірка</li><li>щотижневий фідбек</li></ul><button class="btn btn--primary btn--lg" type="button" data-open-quiz>Почати з підбору</button></article>
+          <article class="price"><div class="price__top"><h3>Максимум</h3><p class="muted">Іспит / робота / переїзд</p></div><div class="price__value"><span class="price__num">від €</span><strong>9</strong><span class="price__num">/урок</span></div><ul class="list"><li>інтенсив + speaking</li><li>цільовий план</li><li>пріоритетний підбір</li></ul><button class="btn btn--primary" type="button" data-open-quiz>Підібрати</button></article>
+        </div>
+        <p class="tiny muted center">*Ціни — приклад. Замініть на ваші реальні тарифи.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="lead">
+      <div class="container ctaBox">
+        <div><h2>Готовий(а) стартувати?</h2><p class="sub">Пройди підбір — і ми запропонуємо 2–3 варіанти викладача під твою мету.</p></div>
+        <div class="ctaBox__actions">
+          <button class="btn btn--primary btn--lg" type="button" data-open-quiz>Пройти підбір</button>
+          <a class="btn btn--ghost btn--lg" href="#faq">Є питання</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section__head"><h2>FAQ</h2><p class="sub">Відповіді на найчастіші питання.</p></div>
+        <div class="faq">
+          <details><summary>Скільки триває урок?</summary><p>Стандартно 50 хв. За бажанням можна 25/80 хв — залежить від викладача та пакету.</p></details>
+          <details><summary>Чи можна змінити викладача?</summary><p>Так. Якщо після пробного уроку “не зайшло”, підберемо іншого без проблем.</p></details>
+          <details><summary>Чи є домашнє завдання?</summary><p>Можна з домашкою або без. Під час підбору обираєш, як тобі комфортно.</p></details>
+          <details><summary>Які платформи використовуєте?</summary><p>Google Meet / Zoom. Матеріали — у PDF/Google Docs, за потреби Quizlet.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="brand brand--footer" href="#"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDY0IDY0IiBmaWxsPSJub25lIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIxMiIgeTE9IjEwIiB4Mj0iNTIiIHkyPSI1NiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iIzJGNkJGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIyNTZFOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI1NiIgaGVpZ2h0PSI1NiIgcng9IjE2IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHBhdGggZD0iTTI0IDIyaDE5YTUgNSAwIDAgMSAwIDEwSDI4djEwaC00VjIyWm00IDR2NmgxNWEzIDMgMCAwIDAgMC02SDI4WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+" alt="" width="28" height="28"><span>Fluentigo</span></a>
+        <p class="muted">Онлайн уроки мов з викладачем. Підбір під твою ціль і рівень.</p>
+        <div class="social"><a href="#">Instagram</a><a href="#">Telegram</a><a href="#">Email</a></div>
+      </div>
+      <div class="footer__links"><a href="#formats">Формати</a><a href="#teachers">Викладачі</a><a href="#reviews">Відгуки</a><a href="#pricing">Ціни</a><a href="#faq">FAQ</a></div>
+      <div class="footer__cta"><p><strong>Почни з підбору</strong></p><button class="btn btn--primary" type="button" data-open-quiz>Пройти підбір</button><p class="tiny muted">© <span id="year"></span> Fluentigo</p></div>
+    </div>
+  </footer>
+
+  <div class="stickyCta" role="region" aria-label="Швидка дія">
+    <button class="btn btn--primary btn--lg" type="button" data-open-quiz>
+      Пройти підбір (30 сек)
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-6-6 6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <div class="modal" id="quizModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Підбір викладача">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="document">
+      <div class="modal__head">
+        <div><strong>Підбір викладача</strong><div class="muted tiny">30 секунд · 4 кроки</div></div>
+        <button class="iconBtn" type="button" aria-label="Закрити" data-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <form class="quiz" id="quizForm">
+        <div class="progress" aria-hidden="true"><div class="progress__bar" id="progBar"></div></div>
+
+        <div class="q" data-step="1">
+          <h3>Яку мову хочеш вивчати?</h3>
+          <div class="opt">
+            <label><input type="radio" name="language" value="Англійська" required> 🇬🇧 Англійська</label>
+            <label><input type="radio" name="language" value="Німецька"> 🇩🇪 Німецька</label>
+            <label><input type="radio" name="language" value="Іспанська"> 🇪🇸 Іспанська</label>
+            <label><input type="radio" name="language" value="Французька"> 🇫🇷 Французька</label>
+          </div>
+        </div>
+
+        <div class="q" data-step="2" hidden>
+          <h3>Твій рівень зараз</h3>
+          <div class="opt">
+            <label><input type="radio" name="level" value="Початківець (A0–A1)" required> Початківець (A0–A1)</label>
+            <label><input type="radio" name="level" value="Базовий (A2)"> Базовий (A2)</label>
+            <label><input type="radio" name="level" value="Середній (B1–B2)"> Середній (B1–B2)</label>
+            <label><input type="radio" name="level" value="Вище середнього (C1)"> Вище середнього (C1)</label>
+          </div>
+        </div>
+
+        <div class="q" data-step="3" hidden>
+          <h3>Твоя мета</h3>
+          <div class="opt">
+            <label><input type="radio" name="goal" value="Розмовна практика" required> Розмовна практика</label>
+            <label><input type="radio" name="goal" value="Робота / співбесіда"> Робота / співбесіда</label>
+            <label><input type="radio" name="goal" value="Переїзд / інтеграція"> Переїзд / інтеграція</label>
+            <label><input type="radio" name="goal" value="Іспит (Telc/DELF тощо)"> Іспит (Telc/DELF тощо)</label>
+          </div>
+        </div>
+
+        <div class="q" data-step="4" hidden>
+          <h3>Куди надіслати варіанти викладача?</h3>
+          <p class="muted">Залиш контакт — і ми звʼяжемось (1–2 години в робочий час).</p>
+
+          <div class="grid2">
+            <label class="field"><span>Імʼя</span><input type="text" name="name" placeholder="Напр., Андрій" required></label>
+            <label class="field"><span>Telegram / WhatsApp</span><input type="text" name="contact" placeholder="@username або +49..." required></label>
+          </div>
+          <label class="field"><span>Побажання (необовʼязково)</span><textarea name="note" rows="3" placeholder="Напр., хочу більше speaking, без домашки"></textarea></label>
+          <label class="consent"><input type="checkbox" required><span>Погоджуюсь на обробку даних для підбору викладача.</span></label>
+        </div>
+
+        <div class="quiz__actions">
+          <button class="btn btn--ghost" type="button" id="prevBtn" disabled>Назад</button>
+          <button class="btn btn--primary" type="button" id="nextBtn">Далі</button>
+        </div>
+
+        <div class="quiz__success" id="quizSuccess" hidden>
+          <div class="successIcon">✓</div>
+          <h3>Готово! Ми отримали заявку</h3>
+          <p class="muted">Скоро надішлемо 2–3 варіанти викладача. Дякуємо!</p>
+          <button class="btn btn--primary" type="button" data-close>Закрити</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>/* Fluentigo Redesign — minimal JS (menu + modal quiz) */
+(() => {
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+  // Year
+  const yearEl = $("#year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // Mobile nav
+  const toggle = $(".nav__toggle");
+  const menu = $("#navMenu");
+  if (toggle && menu) {
+    toggle.addEventListener("click", () => {
+      const open = menu.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    // close menu on link click
+    $$("#navMenu a").forEach(a => a.addEventListener("click", () => {
+      menu.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }));
+  }
+
+  // Language chips: single select (visual only)
+  const chips = $$(".chip");
+  let active = null;
+  chips.forEach(ch => ch.addEventListener("click", () => {
+    chips.forEach(c => c.setAttribute("aria-pressed", "false"));
+    ch.setAttribute("aria-pressed", "true");
+    active = ch.getAttribute("data-lang");
+  }));
+
+  // Modal quiz
+  const modal = $("#quizModal");
+  const openBtns = $$("[data-open-quiz]");
+  const closeEls = $$("[data-close]");
+  const form = $("#quizForm");
+  const success = $("#quizSuccess");
+  const nextBtn = $("#nextBtn");
+  const prevBtn = $("#prevBtn");
+  const progBar = $("#progBar");
+
+  let step = 1;
+  const maxStep = 4;
+
+  function setModal(open) {
+    if (!modal) return;
+    modal.setAttribute("aria-hidden", open ? "false" : "true");
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      step = 1;
+      render();
+      // focus first radio
+      const first = modal.querySelector('input[type="radio"]');
+      first && first.focus();
+    }
+  }
+
+  function render() {
+    if (!modal) return;
+
+    // hide success
+    success.hidden = true;
+    // show steps
+    $$(".q", modal).forEach(q => {
+      const s = Number(q.getAttribute("data-step"));
+      q.hidden = s !== step;
+    });
+
+    // buttons
+    prevBtn.disabled = step === 1;
+    nextBtn.textContent = step === maxStep ? "Надіслати" : "Далі";
+
+    // progress
+    const pct = Math.round((step / maxStep) * 100);
+    progBar.style.width = pct + "%";
+  }
+
+  function validateCurrentStep() {
+    const current = modal.querySelector(`.q[data-step="${step}"]`);
+    if (!current) return true;
+
+    const requiredInputs = Array.from(current.querySelectorAll("input, textarea"))
+      .filter(el => el.hasAttribute("required"));
+
+    // For radio groups: check at least one selected
+    const radioGroups = new Set(requiredInputs.filter(el => el.type === "radio").map(r => r.name));
+    for (const name of radioGroups) {
+      const checked = modal.querySelector(`input[type="radio"][name="${name}"]:checked`);
+      if (!checked) return false;
+    }
+
+    // For other required fields
+    for (const el of requiredInputs) {
+      if (el.type === "radio") continue;
+      if (el.type === "checkbox" && !el.checked) return false;
+      if (el.value.trim() === "") return false;
+    }
+    return true;
+  }
+
+  function collectData() {
+    const data = {};
+    const fd = new FormData(form);
+    for (const [k, v] of fd.entries()) data[k] = v;
+    data._ts = new Date().toISOString();
+    return data;
+  }
+
+  async function submit(data) {
+    /**
+     * TODO (під вас): тут підключіть реальну відправку:
+     * - Telegram bot (webhook)
+     * - Email (Formspree / Getform)
+     * - Google Sheets (Apps Script)
+     * - CRM
+     *
+     * Зараз просто лог у консоль + localStorage демо.
+     */
+    console.log("Fluentigo lead:", data);
+    const key = "fluentigo_leads_demo";
+    const arr = JSON.parse(localStorage.getItem(key) || "[]");
+    arr.push(data);
+    localStorage.setItem(key, JSON.stringify(arr));
+    return true;
+  }
+
+  if (openBtns.length) openBtns.forEach(b => b.addEventListener("click", () => setModal(true)));
+  if (closeEls.length) closeEls.forEach(b => b.addEventListener("click", () => setModal(false)));
+
+  // Escape to close
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && modal.getAttribute("aria-hidden") === "false") setModal(false);
+  });
+
+  if (nextBtn) nextBtn.addEventListener("click", async () => {
+    if (!validateCurrentStep()) {
+      // soft shake
+      const panel = modal.querySelector(".modal__panel");
+      panel.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}], {duration:220});
+      return;
+    }
+
+    if (step < maxStep) {
+      step += 1;
+      render();
+      return;
+    }
+
+    // submit
+    const data = collectData();
+    nextBtn.disabled = true;
+    prevBtn.disabled = true;
+    nextBtn.textContent = "Надсилаємо...";
+    try{
+      await submit(data);
+      // show success
+      $$(".q", modal).forEach(q => q.hidden = true);
+      success.hidden = false;
+    } finally {
+      nextBtn.disabled = false;
+      prevBtn.disabled = false;
+      nextBtn.textContent = "Готово";
+    }
+  });
+
+  if (prevBtn) prevBtn.addEventListener("click", () => {
+    if (step > 1) { step -= 1; render(); }
+  });
+})();
+</script>
+</body>
+</html>
